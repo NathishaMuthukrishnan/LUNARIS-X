@@ -1,5 +1,5 @@
 import React from 'react';
-import { Layers, Activity, Database, Compass, ExternalLink } from 'lucide-react';
+import { Layers, Activity, Database, Compass } from 'lucide-react';
 import { HealthStatusDTO } from '../../types';
 
 interface NavbarProps {
@@ -55,18 +55,6 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, health 
 
       {/* Status & Actions */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-        <a
-          href="https://pradan.issdc.gov.in"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn btn-secondary"
-          style={{ padding: '0.35rem 0.75rem', fontSize: '0.76rem' }}
-          title="Open Official ISRO ISSDC PRADAN Planetary Data Portal"
-        >
-          <span>ISRO PRADAN</span>
-          <ExternalLink size={12} style={{ color: 'var(--text-muted)' }} />
-        </a>
-
         <div
           className={`badge ${isAllHealthy ? 'badge-success' : 'badge-degraded'}`}
           title={`Backend: ${health?.status || 'UNKNOWN'} | Python ML: ${health?.pythonServiceStatus || 'DOWN'} | DB: ${health?.databaseStatus || 'DOWN'}`}
